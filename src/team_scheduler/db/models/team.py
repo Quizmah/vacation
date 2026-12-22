@@ -1,4 +1,5 @@
 ﻿from datetime import datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import (
     BigInteger,
@@ -14,6 +15,8 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from team_scheduler.db.base import Base
 
+if TYPE_CHECKING:
+    from team_scheduler.db.models.user import User
 
 class Team(Base):
     __tablename__ = "teams"
@@ -39,6 +42,7 @@ class Team(Base):
 class TeamMember(Base):
     __tablename__ = "team_members"
 
+    user: Mapped["User"] = relationship(lazy="selectin")
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
     team_id: Mapped[int] = mapped_column(
         BigInteger, ForeignKey("teams.id", ondelete="CASCADE"), nullable=False

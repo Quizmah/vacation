@@ -1,7 +1,6 @@
 ﻿from datetime import UTC, datetime, timedelta
 
-import jwt
-from jwt import PyJWTError
+from jose import JWTError, jwt
 
 from team_scheduler.config import settings
 
