@@ -13,7 +13,9 @@ dependencies = [
     "pydantic==2.10.3",
     "pydantic-settings==2.6.1",
     "python-jose[cryptography]==3.3.0",
+    "pyjwt==2.10.1",
     "passlib[bcrypt]==1.7.4",
+    "bcrypt==4.0.1",
     "email-validator==2.2.0",
 ]
 
@@ -33,9 +35,13 @@ target-version = "py312"
 select = ["E", "F", "I", "B", "UP"]
 ignore = ["B008"]
 
+[tool.ruff.lint.per-file-ignores]
+"migrations/versions/*" = ["E501", "I001", "UP007", "UP035"]
+
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
 
 [build-system]
 requires = ["uv_build>=0.12.19,<0.13.0"]
