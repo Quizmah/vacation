@@ -79,9 +79,6 @@ uv run uvicorn team_scheduler.main:app --reload
 
 ```bash
 alembic upgrade head
-
-```bash
-alembic upgrade head
 ```
 
 `migrations/env.py` берёт `DATABASE_URL` из переменных окружения; строка подключения в `alembic.ini` не хранится.
@@ -137,7 +134,7 @@ pytest -q
 
 Интеграционные тесты поднимают схему миграциями на чистой тестовой БД PostgreSQL и проверяют API через `httpx.AsyncClient`. Сквозной сценарий (`tests/test_e2e_scenario.py`): регистрация двух пользователей → создание команды → доступность → встреча с двумя слотами → голосование → подтверждение слота → встреча в списке со статусом `confirmed`.
 
-## CI/CD
+## CI CD
 
 [![CI](https://github.com/USER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/USER/REPO/actions/workflows/ci.yml)
 
