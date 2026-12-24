@@ -134,9 +134,9 @@ pytest -q
 
 Интеграционные тесты поднимают схему миграциями на чистой тестовой БД PostgreSQL и проверяют API через `httpx.AsyncClient`. Сквозной сценарий (`tests/test_e2e_scenario.py`): регистрация двух пользователей → создание команды → доступность → встреча с двумя слотами → голосование → подтверждение слота → встреча в списке со статусом `confirmed`.
 
-## CI CD
+## CI/CD
 
-[![CI](https://github.com/USER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/USER/REPO/actions/workflows/ci.yml)
+[![CI](https://github.com/USER/REPO/actions/workflows/ci.yml)
 
 - **CI** запускается на каждый `push` и `pull_request`: установка зависимостей, `ruff check .`, подъём PostgreSQL как service-контейнера, `alembic upgrade head` на чистой БД, `pytest`.
 - **CD** запускается при слиянии в `main`: сборка образа, деплой, применение миграций. Секреты хранятся в GitHub Secrets.
