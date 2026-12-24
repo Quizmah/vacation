@@ -136,8 +136,6 @@ pytest -q
 
 ## CI/CD
 
-![CI](https://github.com/USER/REPO/actions/workflows/ci.yml)
-
 - **CI** запускается на каждый `push` и `pull_request`: установка зависимостей, `ruff check .`, подъём PostgreSQL как service-контейнера, `alembic upgrade head` на чистой БД, `pytest`.
 - **CD** запускается при слиянии в `main`: сборка образа, деплой, применение миграций. Секреты хранятся в GitHub Secrets.
 
